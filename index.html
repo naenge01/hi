@@ -1,1 +1,1686 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>비밀 도서관 방탈출: 매체 탐정단 (20문항 에디션)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
 
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: radial-gradient(circle at 18% 15%, #1e1b4b 0%, #0f172a 55%, #090d1f 100%);
+      min-height: 100vh;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .font-jua {
+      font-family: 'Jua', sans-serif;
+    }
+
+    /* 고대 양피지 느낌의 메인 카드 */
+    .parchment-card {
+      background: linear-gradient(145deg, #fffdf7 0%, #fef9e7 55%, #fef3c7 100%);
+      border: 3px solid #d97706;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), inset 0 0 28px rgba(217, 119, 6, 0.12);
+    }
+
+    /* 밤하늘 별 반짝임 */
+    .star {
+      position: fixed;
+      background: #fef08a;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: twinkle var(--duration, 3s) ease-in-out infinite;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.18; transform: scale(0.8); }
+      50% { opacity: 0.9; transform: scale(1.3); }
+    }
+
+    /* 흔들림 애니메이션 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.42s ease-in-out;
+    }
+
+    /* 팝업 등장 애니메이션 */
+    @keyframes popIn {
+      0% { transform: scale(0.88); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes tileGlow {
+      0% { transform: scale(0.65) rotate(-8deg); box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+      55% { transform: scale(1.18) rotate(4deg); box-shadow: 0 0 20px rgba(251, 191, 36, 0.95); }
+      100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 10px rgba(251, 191, 36, 0.45); }
+    }
+
+    .cipher-earned {
+      animation: tileGlow 0.55s ease-out forwards;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #451a03;
+      border-color: #fef08a;
+    }
+
+    /* 골드 입체 버튼 */
+    .btn-gold {
+      background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+      color: #451a03;
+      border: 2px solid #fef08a;
+      box-shadow: 0 4px 0 #b45309, 0 8px 16px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.05);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #b45309, 0 10px 20px rgba(0, 0, 0, 0.32);
+    }
+    .btn-gold:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #b45309, 0 4px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 민트 입체 버튼 */
+    .btn-mint {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #ffffff;
+      border: 2px solid #a7f3d0;
+      box-shadow: 0 4px 0 #065f46, 0 8px 16px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .btn-mint:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+    .btn-mint:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #065f46;
+    }
+
+    /* 객관식/OX 선택 버튼 */
+    .btn-option {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.15s ease;
+    }
+    .btn-option:hover:not(:disabled) {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #fcd34d;
+    }
+    .btn-option:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #fcd34d;
+    }
+
+    /* 문장 조합 슬롯 & 타일 */
+    .sentence-slot {
+      width: 42px;
+      height: 46px;
+      transition: all 0.16s ease;
+    }
+    @media (min-width: 640px) {
+      .sentence-slot {
+        width: 48px;
+        height: 52px;
+      }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 999px; }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-start py-4 px-3 sm:px-6">
+
+  <div id="stars-container" aria-hidden="true"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 메인 래퍼 -->
+  <div class="relative z-10 w-full max-w-5xl flex flex-col gap-4">
+
+    <!-- 상단 공통 헤더 -->
+    <header class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/85 backdrop-blur-md border border-indigo-500/40 rounded-2xl px-4 py-3 shadow-lg">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/60 text-amber-300 text-xl">🔎</span>
+        <div>
+          <h1 class="font-jua text-lg sm:text-xl text-amber-300 leading-tight tracking-wide">비밀 도서관 방탈출: 매체 탐정단</h1>
+          <p class="text-xs text-indigo-200">초등 5학년 2학기 국어(나) 5단원 「여러 가지 매체 자료」 · 20문항 에디션</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-sound-toggle" type="button"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-950/90 hover:bg-indigo-800 border border-indigo-400/40 text-amber-200 text-xs sm:text-sm font-bold transition cursor-pointer"
+          aria-label="사운드 켜기 또는 끄기">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">소리 ON</span>
+        </button>
+        <button id="btn-teacher-modal" type="button"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span>🔒</span>
+          <span>교사용 해설</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 상단 HUD (퀴즈 및 최종 조합실 진행 시 표시) -->
+    <section id="hud-section" class="hidden bg-slate-900/85 backdrop-blur-md border border-amber-400/40 rounded-2xl p-3 sm:p-4 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 font-jua text-sm" id="hud-room-badge">1 / 20번 방</span>
+          <span class="text-sm sm:text-base font-bold text-amber-100" id="hud-detective-name">🕵️‍♂️ 꼬마 탐정</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-indigo-200">
+          <span>⏱️ <strong id="hud-timer" class="text-emerald-300 font-mono">00:00</strong></span>
+          <span>💡 힌트: <strong id="hud-hint-count" class="text-amber-300">0</strong>회</span>
+          <span>🔁 재도전: <strong id="hud-wrong-count" class="text-rose-300">0</strong>회</span>
+        </div>
+      </div>
+
+      <!-- 진행률 바 -->
+      <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-indigo-500/30 mb-3">
+        <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+      </div>
+
+      <!-- 수집한 랜덤 암호 조각 (20칸) -->
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between text-xs text-amber-200/90">
+          <span class="font-bold">🧩 수집한 암호 조각 (랜덤 순서로 모여요! 마지막에 조합해 탈출!)</span>
+          <span id="hud-cipher-status" class="font-bold text-emerald-300">0 / 20 수집</span>
+        </div>
+        <div id="cipher-board" class="grid grid-cols-10 gap-1 sm:gap-1.5">
+          <!-- JS로 20칸 생성 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 시작 화면 (인트로) -->
+    <main id="screen-intro" class="parchment-card rounded-3xl p-5 sm:p-8 flex flex-col items-center text-center animate-pop">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-900 text-amber-300 font-jua text-sm sm:text-base mb-4 shadow">
+        <span>🚨</span> 긴급 미스터리! 20개의 암호 조각이 흩어졌어요!
+      </div>
+
+      <!-- 인트로 일러스트 -->
+      <div class="w-full max-w-md mb-5 rounded-2xl overflow-hidden border-2 border-amber-300 bg-indigo-950 shadow-inner p-2">
+        <svg viewBox="0 0 420 205" class="w-full h-auto" role="img" aria-label="비밀 도서관 문과 꼬마 탐정">
+          <defs>
+            <linearGradient id="introBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e1b4b"/>
+              <stop offset="100%" stop-color="#312e81"/>
+            </linearGradient>
+            <radialGradient id="torchGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde047" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="420" height="205" fill="url(#introBg)" rx="12"/>
+          <circle cx="42" cy="28" r="2" fill="#fef08a"/>
+          <circle cx="96" cy="20" r="1.5" fill="#fef08a"/>
+          <circle cx="372" cy="34" r="2.5" fill="#fef08a"/>
+          <rect x="20" y="52" width="75" height="142" fill="#1e293b" rx="4"/>
+          <rect x="28" y="66" width="12" height="32" fill="#ef4444" rx="2"/>
+          <rect x="42" y="70" width="10" height="28" fill="#3b82f6" rx="2"/>
+          <rect x="54" y="64" width="14" height="34" fill="#10b981" rx="2"/>
+          <rect x="70" y="71" width="12" height="27" fill="#f59e0b" rx="2"/>
+          <rect x="28" y="114" width="15" height="30" fill="#8b5cf6" rx="2"/>
+          <rect x="46" y="118" width="12" height="26" fill="#ec4899" rx="2"/>
+          <rect x="61" y="112" width="18" height="32" fill="#14b8a6" rx="2"/>
+          <path d="M145 196 L145 82 A65 65 0 0 1 275 82 L275 196 Z" fill="#78350f" stroke="#f59e0b" stroke-width="4"/>
+          <line x1="210" y1="19" x2="210" y2="196" stroke="#451a03" stroke-width="3"/>
+          <circle cx="210" cy="118" r="46" fill="url(#torchGlow)"/>
+          <path d="M196 108 V96 A14 14 0 0 1 224 96 V108" fill="none" stroke="#fcd34d" stroke-width="6" stroke-linecap="round"/>
+          <rect x="188" y="106" width="44" height="34" rx="7" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+          <circle cx="210" cy="120" r="4.5" fill="#451a03"/>
+          <path d="M208 122 L212 122 L213 132 L207 132 Z" fill="#451a03"/>
+          <g transform="translate(295, 68)">
+            <path d="M22 68 Q45 55 68 68 L76 126 L14 126 Z" fill="#b45309"/>
+            <path d="M32 68 L58 68 L53 126 L37 126 Z" fill="#fef3c7"/>
+            <circle cx="45" cy="45" r="22" fill="#fed7aa"/>
+            <circle cx="38" cy="44" r="3" fill="#1e293b"/>
+            <circle cx="52" cy="44" r="3" fill="#1e293b"/>
+            <path d="M39 53 Q45 59 51 53" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M20 32 Q45 10 70 32 Z" fill="#92400e"/>
+            <rect x="14" y="29" width="62" height="7" rx="3.5" fill="#78350f"/>
+            <line x1="16" y1="78" x2="2" y2="92" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="22" cy="70" r="14" fill="#bae6fd" fill-opacity="0.7" stroke="#f59e0b" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="font-jua text-2xl sm:text-3xl text-indigo-950 mb-3">
+        20개의 추리 방을 돌파하고 비밀 문장을 완성하라!
+      </h2>
+      <p class="text-slate-700 text-sm sm:text-base leading-relaxed max-w-2xl mb-5">
+        괴도 X가 비밀 도서관의 문을 잠그고 <strong class="text-indigo-800">20개의 암호 글자</strong>를 방마다 무작위로 숨겨 두었어요!<br class="hidden sm:inline" />
+        5학년 2학기 국어 5단원 문제를 풀어 글자를 모두 모은 뒤, <strong class="text-amber-700">최종 암호 해독실</strong>에서 올바른 문장으로 조합해 탈출하세요!
+      </p>
+
+      <div class="w-full max-w-sm bg-white/95 border-2 border-amber-300 rounded-2xl p-4 mb-6 shadow-sm">
+        <label for="input-nickname" class="block font-jua text-indigo-900 text-base mb-2">
+          🕵️‍♂️ 탐정 이름 또는 모둠 이름을 입력하세요
+        </label>
+        <input id="input-nickname" type="text" maxlength="14" placeholder="예: 5학년 1반 매체탐정단"
+          class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-200 focus:border-amber-500 focus:outline-none text-center text-base sm:text-lg font-bold text-indigo-950 bg-amber-50/40" />
+      </div>
+
+      <button id="btn-start-game" type="button"
+        class="btn-gold font-jua text-xl sm:text-2xl px-8 py-4 rounded-2xl flex items-center gap-2 cursor-pointer">
+        <span>🔦</span>
+        <span>도서관 수사 시작하기</span>
+        <span>➔</span>
+      </button>
+    </main>
+
+    <!-- 2. 퀴즈 화면 (1~20번 방) -->
+    <main id="screen-quiz" class="hidden parchment-card rounded-3xl p-4 sm:p-7 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-amber-200 pb-3">
+        <div class="flex items-center gap-2">
+          <span id="quiz-room-number" class="px-3 py-1 rounded-xl bg-indigo-900 text-amber-300 font-jua text-sm sm:text-base">1번 방</span>
+          <h2 id="quiz-room-name" class="font-jua text-xl sm:text-2xl text-indigo-950">신문 보관실</h2>
+        </div>
+        <span id="quiz-type-badge" class="px-3 py-1 rounded-full bg-amber-200 text-amber-950 font-bold text-xs sm:text-sm">객관식 4지선다</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <!-- SVG 삽화 -->
+        <div class="md:col-span-5 flex flex-col items-center">
+          <div id="quiz-svg-container" class="w-full max-w-xs md:max-w-full rounded-2xl overflow-hidden border-2 border-amber-300 bg-indigo-950 p-2 shadow-md"></div>
+          <p id="quiz-story-caption" class="mt-2.5 text-xs sm:text-sm text-amber-900 font-bold text-center bg-amber-100/90 px-3 py-1.5 rounded-xl border border-amber-300"></p>
+        </div>
+
+        <!-- 질문 및 답안 -->
+        <div class="md:col-span-7 flex flex-col gap-4">
+          <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm">
+            <p id="quiz-question" class="text-base sm:text-xl font-bold text-slate-800 leading-relaxed"></p>
+          </div>
+
+          <div id="quiz-answer-area" class="flex flex-col gap-2.5"></div>
+
+          <!-- 돋보기 힌트 -->
+          <div class="flex flex-col gap-2">
+            <div>
+              <button id="btn-hint" type="button"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold text-sm border border-indigo-300 transition cursor-pointer">
+                <span>🔍</span>
+                <span>돋보기 힌트 보기</span>
+              </button>
+            </div>
+            <div id="hint-box" class="hidden rounded-xl bg-indigo-950 text-amber-200 p-3.5 text-sm sm:text-base border-2 border-amber-400/60 shadow-inner">
+              <span class="font-jua text-amber-300 mr-1">💡 탐정의 힌트:</span>
+              <span id="hint-text"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오답 안내 -->
+      <div id="wrong-box" class="hidden rounded-2xl bg-rose-50 border-2 border-rose-300 p-4 text-rose-800 flex items-center gap-3">
+        <span class="text-2xl">🧐</span>
+        <p id="wrong-text" class="font-bold text-sm sm:text-base"></p>
+      </div>
+
+      <!-- 정답 해제 & 랜덤 암호 글자 획득 -->
+      <div id="correct-box" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-400 p-4 sm:p-5 flex flex-col gap-3 animate-pop shadow-md">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🔓</span>
+            <div>
+              <h3 class="font-jua text-xl sm:text-2xl text-emerald-800">정답입니다! 자물쇠가 열렸어요!</h3>
+              <p class="text-sm font-bold text-emerald-700 mt-0.5">
+                랜덤 암호 조각
+                <span id="earned-cipher-char" class="inline-flex items-center justify-center w-9 h-9 mx-1 rounded-xl bg-amber-400 text-amber-950 font-jua text-xl shadow border-2 border-amber-200">매</span>
+                을(를) 획득했습니다!
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 서술형 비교 영역 -->
+        <div id="essay-compare-box" class="hidden bg-white rounded-xl p-3.5 border border-emerald-200 text-sm sm:text-base space-y-2">
+          <div>
+            <span class="font-bold text-indigo-800">📝 내가 작성한 추리 답안:</span>
+            <p id="essay-user-answer" class="text-slate-700 mt-1 bg-slate-50 p-2.5 rounded-lg"></p>
+          </div>
+          <div>
+            <span class="font-bold text-emerald-800">🌟 모범 답안 예시:</span>
+            <p id="essay-model-answer" class="text-emerald-900 mt-1 bg-emerald-50/70 p-2.5 rounded-lg font-bold"></p>
+          </div>
+          <p id="essay-keyword-badge" class="text-xs sm:text-sm font-bold text-amber-800 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200"></p>
+        </div>
+
+        <!-- 탐정 노트 해설 -->
+        <div class="bg-amber-50/90 rounded-xl p-3.5 border border-amber-300 text-slate-800 text-sm sm:text-base leading-relaxed">
+          <span class="font-jua text-amber-800 text-base block mb-1">📒 탐정 노트 (핵심 해설)</span>
+          <p id="explanation-text"></p>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button id="btn-next-room" type="button"
+            class="btn-gold font-jua text-lg sm:text-xl px-6 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span id="btn-next-label">다음 방으로 이동</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. 최종 암호 해독실: 비밀 문장 조합하기 -->
+    <main id="screen-assembly" class="hidden parchment-card rounded-3xl p-4 sm:p-7 flex flex-col gap-5 animate-pop">
+      <div class="text-center border-b-2 border-amber-200 pb-4">
+        <span class="inline-block px-4 py-1 rounded-full bg-indigo-900 text-amber-300 font-jua text-sm sm:text-base mb-2">
+          🗝️ FINAL STAGE · 최종 암호 해독실
+        </span>
+        <h2 class="font-jua text-2xl sm:text-3xl text-indigo-950">수집한 20글자를 조합해 탈출 문장을 완성하세요!</h2>
+        <p class="text-sm sm:text-base text-slate-700 mt-1.5 font-medium">
+          💡 기본 단서: <strong class="text-indigo-800">매체 탐정단이 도서관을 탈출하는 멋진 선언 문장이에요!</strong> (띄어쓰기 칸 수를 참고하세요)
+        </p>
+      </div>
+
+      <!-- 단계별 힌트 컨트롤 -->
+      <div class="flex flex-wrap items-center justify-center gap-2 bg-indigo-950/95 rounded-2xl p-3 border border-amber-400/50">
+        <button id="btn-asm-hint1" type="button"
+          class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/60 text-amber-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+          💡 힌트 1: 어절 뜻 보기
+        </button>
+        <button id="btn-asm-hint2" type="button"
+          class="px-3.5 py-2 rounded-xl bg-emerald-400/20 hover:bg-emerald-400/35 border border-emerald-300/60 text-emerald-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+          🔤 힌트 2: 초성 힌트 보기
+        </button>
+        <button id="btn-asm-hint3" type="button"
+          class="px-3.5 py-2 rounded-xl bg-sky-400/20 hover:bg-sky-400/35 border border-sky-300/60 text-sky-200 text-xs sm:text-sm font-bold transition cursor-pointer">
+          ✨ 힌트 3: 한 글자 자동 배치
+        </button>
+      </div>
+
+      <!-- 힌트 1: 어절 뜻 표시 영역 -->
+      <div id="asm-hint1-box" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-950">
+        <p class="font-jua text-amber-800 text-base mb-1.5">📖 8개 어절 뜻 힌트</p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="bg-white p-2 rounded-lg border border-amber-200"><strong>1어절(2자):</strong> 5단원 핵심어</div>
+          <div class="bg-white p-2 rounded-lg border border-amber-200"><strong>2어절(4자):</strong> 우리 팀 이름+은</div>
+          <div class="bg-white p-2 rounded-lg border border-amber-200"><strong>3어절(2자):</strong> 올바른</div>
+          <div class="bg-white p-2 rounded-lg border border-amber-200"><strong>4어절(3자):</strong> 매체 ○○를</div>
+          <div class="bg-white p-2 rounded-lg border border-amber-200"><strong>5어절(2자):</strong> 발견해서</div>
+          <div class="bg-white p-2 rounded-lg border border-amber-200"><strong>6어절(3자):</strong> 갇혀 있는 장소</div>
+          <div class="bg-white p-2 rounded-lg border border-amber-200"><strong>7어절(2자):</strong> 빠져나가기</div>
+          <div class="bg-white p-2 rounded-lg border border-amber-200"><strong>8어절(2자):</strong> 해냈다!</div>
+        </div>
+      </div>
+
+      <!-- 20칸 빈 슬롯 영역 (어절별 띄어쓰기 그룹) -->
+      <div class="bg-white/95 rounded-2xl p-4 sm:p-6 border-2 border-amber-300 shadow-inner">
+        <p class="text-xs text-slate-500 text-center mb-3 font-bold">아래 글자 타일을 누르면 빈 칸에 순서대로 들어가요! (넣은 글자를 누르면 다시 내려갑니다)</p>
+        <div id="assembly-slots-container" class="flex flex-wrap items-start justify-center gap-x-4 gap-y-4 sm:gap-x-5">
+          <!-- JS로 8개 어절, 총 20칸 슬롯 생성 -->
+        </div>
+      </div>
+
+      <!-- 피드백 메시지 -->
+      <div id="assembly-feedback" class="hidden rounded-xl p-3.5 text-center font-bold text-sm sm:text-base"></div>
+
+      <!-- 수집한 20개 랜덤 글자 타일 풀 -->
+      <div class="bg-indigo-950/90 rounded-2xl p-4 border-2 border-indigo-400/40">
+        <p class="text-xs sm:text-sm font-bold text-amber-200 mb-3 text-center">🧩 내가 모은 20개의 랜덤 암호 조각</p>
+        <div id="assembly-tiles-pool" class="flex flex-wrap justify-center gap-2 sm:gap-2.5">
+          <!-- JS로 20개 타일 생성 -->
+        </div>
+      </div>
+
+      <!-- 하단 조작 버튼 -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button id="btn-asm-backspace" type="button"
+          class="px-4 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm sm:text-base transition cursor-pointer">
+          ⌫ 한 칸 지우기
+        </button>
+        <button id="btn-asm-reset" type="button"
+          class="px-4 py-3 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-sm sm:text-base border border-rose-300 transition cursor-pointer">
+          🔄 전체 초기화
+        </button>
+        <button id="btn-asm-check" type="button"
+          class="btn-mint font-jua text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+          <span>🔑</span>
+          <span>최종 문장 확인하기</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- 4. 최종 탈출 성공 화면 (엔딩 & 수료증) -->
+    <main id="screen-ending" class="hidden parchment-card rounded-3xl p-5 sm:p-8 flex flex-col items-center gap-6 animate-pop">
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-600 text-white font-jua text-base mb-3 shadow">
+          🎉 비밀 도서관 탈출 대성공! 🎉
+        </div>
+        <h2 class="font-jua text-3xl sm:text-4xl text-indigo-950 mb-2">
+          비밀 암호 문장을 완벽하게 해독했어요!
+        </h2>
+      </div>
+
+      <!-- 완성된 최종 문장 배너 -->
+      <div class="w-full bg-indigo-950 rounded-2xl p-5 border-2 border-amber-400 shadow-lg text-center">
+        <p class="text-amber-300 text-xs sm:text-sm font-bold mb-2">🔓 최종 해독된 탈출 암호 문장</p>
+        <p class="font-jua text-2xl sm:text-3xl text-white tracking-wider">
+          “매체 탐정단은 바른 자료를 찾아 도서관 탈출 성공”
+        </p>
+      </div>
+
+      <!-- 매체 탐정단 수료증 -->
+      <div class="w-full max-w-xl bg-white rounded-3xl border-4 border-double border-amber-500 p-5 sm:p-7 shadow-xl text-center">
+        <div class="text-5xl mb-2">🏆</div>
+        <p class="font-jua text-amber-600 text-base tracking-widest mb-1">매 체 탐 정 단 수 료 증</p>
+        <h3 class="font-jua text-2xl sm:text-3xl text-indigo-950 mb-2">
+          <span id="cert-name" class="text-indigo-700 underline decoration-amber-400 decoration-4">꼬마 탐정</span>
+        </h3>
+        <div class="inline-block px-4 py-1.5 rounded-full bg-amber-100 border-2 border-amber-400 font-jua text-lg text-amber-900 mb-4" id="cert-rank">
+          🏆 전설의 매체 명탐정
+        </div>
+        <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-4">
+          위 탐정은 초등학교 5학년 2학기 국어(나) 5단원 「여러 가지 매체 자료」의 20가지 추리 미션과 최종 암호 해독을 훌륭히 완수하였으므로 이 수료증을 수여합니다.
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-xs sm:text-sm font-bold text-slate-700 bg-amber-50/70 rounded-xl py-3 px-3 border border-amber-200">
+          <div>⏱️ 클리어 시간<br/><strong id="cert-time" class="text-indigo-700 text-base font-mono">00:00</strong></div>
+          <div>💡 힌트 사용<br/><strong id="cert-hints" class="text-amber-700 text-base">0회</strong></div>
+          <div>🔁 재도전<br/><strong id="cert-wrongs" class="text-rose-600 text-base">0회</strong></div>
+        </div>
+      </div>
+
+      <!-- 20문항 핵심 요약 복습 노트 -->
+      <div class="w-full">
+        <h3 class="font-jua text-xl text-indigo-950 mb-3 flex items-center gap-2">
+          <span>🗂️</span> 20문항 핵심 요약 복습 노트 (눌러서 확인하기)
+        </h3>
+        <div id="review-accordion" class="flex flex-col gap-2"></div>
+      </div>
+
+      <button id="btn-restart" type="button"
+        class="btn-gold font-jua text-xl px-8 py-3.5 rounded-2xl flex items-center gap-2 cursor-pointer">
+        <span>🔄</span>
+        <span>처음부터 다시 도전하기</span>
+      </button>
+    </main>
+
+  </div>
+
+  <!-- 교사용 해설 모달 (잠금 상태 -> 코드 입력 시 해제) -->
+  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div id="teacher-modal-card" class="bg-white rounded-3xl border-4 border-amber-400 w-full max-w-3xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-pop">
+      <!-- 모달 헤더 -->
+      <div class="flex items-center justify-between bg-indigo-950 text-amber-300 px-5 py-4">
+        <h2 id="teacher-modal-title" class="font-jua text-xl sm:text-2xl">🔒 교사용 해설 (비밀번호 확인)</h2>
+        <button id="btn-close-modal" type="button"
+          class="w-9 h-9 rounded-full bg-amber-400/20 hover:bg-amber-400/40 text-amber-200 font-bold text-lg flex items-center justify-center cursor-pointer"
+          aria-label="모달 닫기">✕</button>
+      </div>
+
+      <!-- 1) 잠금 화면 (비밀번호 입력) -->
+      <div id="teacher-lock-view" class="p-6 sm:p-8 flex flex-col items-center text-center gap-4 bg-amber-50/40">
+        <div class="w-16 h-16 rounded-2xl bg-indigo-900 text-amber-300 text-3xl flex items-center justify-center shadow-md">🔐</div>
+        <div>
+          <h3 class="font-jua text-2xl text-indigo-950 mb-1">교사 전용 구역입니다</h3>
+          <p class="text-sm text-slate-600">정답 및 해설을 확인하려면 교사용 코드를 입력해 주세요.</p>
+        </div>
+        <div class="w-full max-w-xs flex flex-col gap-2.5">
+          <input id="teacher-code-input" type="password" autocomplete="off" placeholder="코드를 입력하세요"
+            class="w-full px-4 py-3 rounded-xl border-2 border-indigo-200 focus:border-amber-500 focus:outline-none text-center text-lg font-bold text-indigo-950 bg-white" />
+          <p id="teacher-code-error" class="hidden text-xs sm:text-sm font-bold text-rose-600"></p>
+          <button id="btn-teacher-unlock" type="button"
+            class="btn-gold font-jua text-lg py-2.5 rounded-xl cursor-pointer">
+            🔓 잠금 해제하기
+          </button>
+        </div>
+      </div>
+
+      <!-- 2) 잠금 해제 화면 (정답·해설 및 테스트 버튼) -->
+      <div id="teacher-content-view" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 flex flex-col gap-4 bg-amber-50/40">
+        <div class="bg-indigo-950 text-white rounded-2xl p-4 border-2 border-amber-400 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs text-amber-300 font-bold mb-1">🔓 최종 탈출 암호 문장 정답 (20글자)</p>
+            <p class="font-jua text-lg sm:text-xl text-white">매체 탐정단은 바른 자료를 찾아 도서관 탈출 성공</p>
+          </div>
+          <button id="btn-teacher-preview-assembly" type="button"
+            class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-xs sm:text-sm shadow cursor-pointer">
+            🧪 최종 문장 조합실 미리보기(테스트)
+          </button>
+        </div>
+
+        <div id="teacher-modal-body" class="flex flex-col gap-3"></div>
+      </div>
+
+      <div class="bg-slate-100 px-5 py-3 flex justify-end border-t border-slate-200">
+        <button id="btn-close-modal-bottom" type="button"
+          class="px-5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-sm cursor-pointer">닫기 (자동 잠금)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * 1. Web Audio API 효과음 합성기
+     * ========================================================================= */
+    const SoundFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(freq, dur, type = 'sine', vol = 0.14, delay = 0) {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      },
+      click() { this.tone(640, 0.06, 'triangle', 0.1); },
+      tile() { this.tone(760, 0.07, 'sine', 0.12); },
+      correct() {
+        this.tone(523.25, 0.12, 'triangle', 0.16, 0);
+        this.tone(659.25, 0.12, 'triangle', 0.16, 0.1);
+        this.tone(783.99, 0.14, 'triangle', 0.17, 0.2);
+        this.tone(1046.5, 0.28, 'sine', 0.18, 0.31);
+      },
+      wrong() {
+        this.tone(240, 0.13, 'sawtooth', 0.08, 0);
+        this.tone(185, 0.2, 'sawtooth', 0.08, 0.13);
+      },
+      fanfare() {
+        [[523.25,0.13,0],[659.25,0.13,0.12],[783.99,0.13,0.24],[1046.5,0.22,0.36],[783.99,0.13,0.58],[1046.5,0.5,0.72]]
+          .forEach(([f, d, t]) => this.tone(f, d, 'triangle', 0.18, t));
+      }
+    };
+
+    /* =========================================================================
+     * 2. 최종 탈출 문장 구조 (정확히 20글자, 중복 없음)
+     * ========================================================================= */
+    const TARGET_WORDS = ['매체', '탐정단은', '바른', '자료를', '찾아', '도서관', '탈출', '성공'];
+    const TARGET_CHOSEONG = ['ㅁㅊ', 'ㅌㅈㄷㅇ', 'ㅂㄹ', 'ㅈㄹㄹ', 'ㅊㅇ', 'ㄷㅅㄱ', 'ㅌㅊ', 'ㅅㄱ'];
+    const TARGET_CHARS = TARGET_WORDS.join('').split(''); // 길이 20
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =========================================================================
+     * 3. 도서관 구역별 커스텀 SVG 생성기 (아기자기한 테마 삽화)
+     * ========================================================================= */
+    function getRoomSVG(theme) {
+      const svgs = {
+        newspaper: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#1e1b4b" rx="10"/><rect x="24" y="22" width="96" height="130" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/><rect x="34" y="34" width="76" height="14" rx="2" fill="#1e293b"/><rect x="34" y="56" width="34" height="34" rx="3" fill="#60a5fa"/><line x1="74" y1="60" x2="106" y2="60" stroke="#64748b" stroke-width="3"/><line x1="74" y1="72" x2="106" y2="72" stroke="#64748b" stroke-width="3"/><line x1="34" y1="104" x2="106" y2="104" stroke="#94a3b8" stroke-width="3"/><line x1="34" y1="118" x2="106" y2="118" stroke="#94a3b8" stroke-width="3"/><rect x="142" y="116" width="110" height="22" rx="4" fill="#ef4444"/><rect x="150" y="90" width="100" height="22" rx="4" fill="#10b981"/><rect x="158" y="64" width="88" height="22" rx="4" fill="#3b82f6"/><circle cx="198" cy="46" r="17" fill="#bae6fd" fill-opacity="0.7" stroke="#fbbf24" stroke-width="4"/><line x1="210" y1="58" x2="225" y2="73" stroke="#d97706" stroke-width="6" stroke-linecap="round"/></svg>`,
+        internet: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#0f172a" rx="10"/><rect x="52" y="22" width="176" height="104" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/><rect x="62" y="32" width="156" height="82" rx="5" fill="#e0f2fe"/><rect x="122" y="126" width="36" height="16" fill="#64748b"/><rect x="102" y="142" width="76" height="8" rx="4" fill="#94a3b8"/><rect x="72" y="42" width="76" height="24" rx="10" fill="#3b82f6"/><line x1="82" y1="54" x2="136" y2="54" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="132" y="76" width="76" height="24" rx="10" fill="#f59e0b"/><line x1="142" y1="88" x2="196" y2="88" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="236" y="54" font-size="22">💬</text><text x="18" y="114" font-size="22">🌐</text></svg>`,
+        broadcast: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#1e1b4b" rx="10"/><rect x="92" y="14" width="96" height="24" rx="6" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/><text x="140" y="30" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">ON AIR</text><rect x="34" y="48" width="136" height="92" rx="10" fill="#334155" stroke="#fbbf24" stroke-width="3"/><rect x="44" y="58" width="116" height="72" rx="5" fill="#bae6fd"/><polygon points="94,80 94,108 118,94" fill="#ef4444"/><path d="M186 80 Q198 94 186 108" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/><path d="M200 70 Q218 94 200 118" fill="none" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/><text x="224" y="104" font-size="28">🎬</text></svg>`,
+        photo: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#1e1b4b" rx="10"/><rect x="30" y="34" width="102" height="108" rx="8" fill="#fff" stroke="#f59e0b" stroke-width="3"/><rect x="40" y="44" width="82" height="68" fill="#7dd3fc"/><polygon points="40,112 68,74 96,112" fill="#10b981"/><circle cx="102" cy="60" r="10" fill="#fde047"/><rect x="150" y="34" width="102" height="108" rx="8" fill="#fef3c7" stroke="#ec4899" stroke-width="3"/><text x="201" y="96" text-anchor="middle" font-size="42">🎨</text></svg>`,
+        graph: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#1e1b4b" rx="10"/><rect x="24" y="28" width="110" height="118" rx="8" fill="#fff"/><rect x="40" y="94" width="18" height="40" rx="3" fill="#60a5fa"/><rect x="68" y="60" width="18" height="74" rx="3" fill="#34d399"/><rect x="96" y="78" width="18" height="56" rx="3" fill="#fbbf24"/><rect x="148" y="28" width="108" height="118" rx="8" fill="#fff"/><circle cx="202" cy="87" r="35" fill="#f87171"/><path d="M202 87 L202 52 A35 35 0 0 1 237 87 Z" fill="#60a5fa"/><path d="M202 87 L237 87 A35 35 0 0 1 182 117 Z" fill="#fbbf24"/></svg>`,
+        infographic: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#312e81" rx="10"/><rect x="34" y="20" width="212" height="134" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/><rect x="48" y="34" width="184" height="22" rx="5" fill="#4f46e5"/><circle cx="78" cy="88" r="20" fill="#34d399"/><text x="78" y="95" text-anchor="middle" font-size="18">📊</text><circle cx="140" cy="88" r="20" fill="#60a5fa"/><text x="140" y="95" text-anchor="middle" font-size="18">🗺️</text><circle cx="202" cy="88" r="20" fill="#f472b6"/><text x="202" y="95" text-anchor="middle" font-size="18">💡</text><line x1="56" y1="126" x2="224" y2="126" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/></svg>`,
+        present: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#1e293b" rx="10"/><rect x="34" y="20" width="212" height="114" rx="8" fill="#fff" stroke="#fbbf24" stroke-width="4"/><rect x="52" y="34" width="94" height="14" rx="3" fill="#4f46e5"/><circle cx="80" cy="86" r="24" fill="#fde047" stroke="#f59e0b" stroke-width="3"/><line x1="120" y1="72" x2="222" y2="72" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><line x1="120" y1="88" x2="205" y2="88" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><line x1="120" y1="104" x2="188" y2="104" stroke="#64748b" stroke-width="5" stroke-linecap="round"/><line x1="140" y1="134" x2="140" y2="162" stroke="#94a3b8" stroke-width="6"/><line x1="105" y1="162" x2="175" y2="162" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/></svg>`,
+        multimodal: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#312e81" rx="10"/><line x1="75" y1="52" x2="140" y2="88" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 4"/><line x1="205" y1="52" x2="140" y2="88" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 4"/><line x1="75" y1="126" x2="140" y2="88" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 4"/><line x1="205" y1="126" x2="140" y2="88" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 4"/><circle cx="70" cy="50" r="21" fill="#3b82f6"/><text x="70" y="57" text-anchor="middle" font-size="19">📝</text><circle cx="210" cy="50" r="21" fill="#10b981"/><text x="210" y="57" text-anchor="middle" font-size="19">🖼️</text><circle cx="70" cy="126" r="21" fill="#ec4899"/><text x="70" y="133" text-anchor="middle" font-size="19">🎵</text><circle cx="210" cy="126" r="21" fill="#f59e0b"/><text x="210" y="133" text-anchor="middle" font-size="19">🎥</text><circle cx="140" cy="88" r="27" fill="#fef08a" stroke="#f59e0b" stroke-width="4"/><text x="140" y="95" text-anchor="middle" font-size="22">✨</text></svg>`,
+        factcheck: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#2e1065" rx="10"/><rect x="44" y="20" width="150" height="134" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="3"/><rect x="58" y="34" width="122" height="16" rx="3" fill="#ef4444"/><text x="119" y="46" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">속보! 사실일까 의견일까?</text><line x1="58" y1="66" x2="174" y2="66" stroke="#94a3b8" stroke-width="4"/><line x1="58" y1="82" x2="160" y2="82" stroke="#94a3b8" stroke-width="4"/><line x1="58" y1="98" x2="170" y2="98" stroke="#94a3b8" stroke-width="4"/><circle cx="180" cy="106" r="30" fill="#fef08a" fill-opacity="0.5" stroke="#f59e0b" stroke-width="6"/><line x1="202" y1="128" x2="230" y2="154" stroke="#b45309" stroke-width="9" stroke-linecap="round"/><text x="180" y="114" text-anchor="middle" fill="#dc2626" font-size="22" font-weight="bold">?</text></svg>`,
+        copyright: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#0f172a" rx="10"/><rect x="55" y="18" width="170" height="138" rx="14" fill="#475569" stroke="#fbbf24" stroke-width="4"/><rect x="70" y="33" width="140" height="108" rx="8" fill="#334155" stroke="#94a3b8" stroke-width="2"/><circle cx="140" cy="87" r="35" fill="#f59e0b" stroke="#fef08a" stroke-width="4"/><circle cx="140" cy="87" r="23" fill="#1e293b"/><text x="140" y="96" text-anchor="middle" fill="#fde047" font-size="26" font-weight="bold">©</text></svg>`,
+        perspective: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#1e1b4b" rx="10"/><circle cx="74" cy="88" r="32" fill="#93c5fd" fill-opacity="0.75" stroke="#fbbf24" stroke-width="4"/><circle cx="206" cy="88" r="32" fill="#fca5a5" fill-opacity="0.75" stroke="#fbbf24" stroke-width="4"/><text x="74" y="94" text-anchor="middle" fill="#1e3a8a" font-size="16" font-weight="bold">시선 A</text><text x="206" y="94" text-anchor="middle" fill="#7f1d1d" font-size="16" font-weight="bold">시선 B</text><circle cx="140" cy="88" r="20" fill="#fef08a"/><text x="140" y="95" text-anchor="middle" font-size="20">📰</text></svg>`,
+        door: `<svg viewBox="0 0 280 175" class="w-full h-auto"><rect width="280" height="175" fill="#0f172a" rx="10"/><path d="M85 164 L85 66 A55 55 0 0 1 195 66 L195 164 Z" fill="#92400e" stroke="#fde047" stroke-width="5"/><circle cx="140" cy="90" r="25" fill="#fef08a" opacity="0.35"/><text x="140" y="100" text-anchor="middle" font-size="32">🗝️</text><text x="140" y="144" text-anchor="middle" fill="#fef08a" font-size="13" font-weight="bold">SECRET VAULT</text></svg>`
+      };
+      return svgs[theme] || svgs.newspaper;
+    }
+
+    /* =========================================================================
+     * 4. 총 20개 추리 방 퀴즈 데이터
+     *    - 객관식 10 / O·X 5 / 단답형 3 / 서술형 2
+     * ========================================================================= */
+    const QUIZ_DATA = [
+      {
+        id: 1, roomName: '신문 보관실', svg: 'newspaper',
+        story: '책상 위에 놓인 여러 자료 중 인쇄 매체가 아닌 것을 찾아야 첫 문이 열려요!',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: "종이에 글과 사진을 찍어 내어 필요할 때 다시 찾아보기 좋은 '인쇄 매체'에 해당하지 않는 것은?",
+        options: ['① 종이 신문', '② 백과사전 책', '③ 텔레비전 뉴스', '④ 어린이 잡지'],
+        answerIndex: 2, correctLabel: '③ 텔레비전 뉴스',
+        hint: '종이로 넘겨서 읽는 것이 인쇄 매체예요. 전파와 화면으로 보는 매체는 무엇일까요?',
+        explanation: '신문, 책, 잡지는 인쇄 매체이고, 텔레비전 뉴스는 소리와 움직이는 화면으로 전달하는 방송·영상 매체입니다.'
+      },
+      {
+        id: 2, roomName: '인터넷 탐사실', svg: 'internet',
+        story: '모니터에 보안 질문이 깜빡여요. O와 X 중 알맞은 버튼을 눌러 보세요!',
+        type: 'ox', typeLabel: 'O / X 퀴즈',
+        question: '인터넷 매체는 댓글이나 메신저 등을 통해 정보를 만든 사람과 읽는 사람이 서로 의견을 주고받는 쌍방향 소통이 가능하다.',
+        answerOX: 'O', correctLabel: 'O (맞다)',
+        hint: '인터넷 기사나 영상 아래에 댓글을 달면 글쓴이나 다른 사람과 이야기를 나눌 수 있나요?',
+        explanation: '인터넷 매체는 정보를 빠르게 찾을 수 있고, 댓글·메신저 등으로 서로 의견을 주고받는 쌍방향 소통이 가능합니다.'
+      },
+      {
+        id: 3, roomName: '방송국 조정실', svg: 'broadcast',
+        story: 'ON AIR 불빛이 켜졌어요! 방송·영상 매체의 가장 큰 장점을 골라 주세요.',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: '텔레비전이나 동영상 같은 영상 매체의 가장 큰 장점으로 알맞은 것은?',
+        options: [
+          '① 전기 없이 어디서나 볼 수 있다',
+          '② 소리와 움직이는 영상으로 내용을 생생하게 전달한다',
+          '③ 글자만 가득해서 눈이 편안하다',
+          '④ 한 번 만들면 정보를 빠르게 전달할 수 없다'
+        ],
+        answerIndex: 1, correctLabel: '② 소리와 움직이는 영상으로 내용을 생생하게 전달한다',
+        hint: '종이 책과 비교했을 때, 영상 매체는 눈과 귀로 어떤 점이 더 실감 나게 느껴지나요?',
+        explanation: '영상 매체는 움직이는 화면과 생생한 소리를 함께 전달하여 현장감을 느끼며 내용을 쉽게 이해할 수 있게 합니다.'
+      },
+      {
+        id: 4, roomName: '사진 암실', svg: 'photo',
+        story: '사진과 그림이 나란히 걸려 있어요. 사진 자료만의 특징을 맞혀 보세요!',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: '발표에서 그림 자료와 비교했을 때, 실제 모습을 찍은 사진 자료가 가지는 장점은?',
+        options: [
+          '① 실제 모습을 사실적이고 생생하게 보여 줄 수 있다',
+          '② 세상에 존재하지 않는 상상 속 모습만 표현한다',
+          '③ 소리가 저절로 재생되어 음악을 들려준다',
+          '④ 숫자의 비율을 계산해 자동으로 그래프로 바꾼다'
+        ],
+        answerIndex: 0, correctLabel: '① 실제 모습을 사실적이고 생생하게 보여 줄 수 있다',
+        hint: '카메라로 직접 찍은 사진은 그림보다 실제 현장을 얼마나 사실적으로 보여 줄까요?',
+        explanation: '사진 자료는 실제 대상이나 현장의 모습을 사실적이고 생생하게 전달하여 발표의 신뢰도를 높여 줍니다.'
+      },
+      {
+        id: 5, roomName: '그래프 연구실', svg: 'graph',
+        story: '우리 반 설문 결과를 한눈에 보여 줄 가장 좋은 매체 자료를 선택하세요!',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: '우리 반 친구들이 좋아하는 운동 종목의 비율을 한눈에 비교하여 발표할 때 가장 알맞은 매체 자료는?',
+        options: [
+          '① 길게 쓴 운동 일기',
+          '② 원그래프나 막대그래프',
+          '③ 신나는 배경 음악 파일',
+          '④ 제목만 적힌 빈 종이'
+        ],
+        answerIndex: 1, correctLabel: '② 원그래프나 막대그래프',
+        hint: '숫자나 비율의 크기를 눈으로 딱 보고 비교하기 가장 좋은 시각 자료는 무엇일까요?',
+        explanation: '전체에서 각 항목이 차지하는 비율이나 수량을 한눈에 비교할 때는 원그래프나 막대그래프가 가장 효과적입니다.'
+      },
+      {
+        id: 6, roomName: '인포그래픽 아틀리에', svg: 'infographic',
+        story: '알록달록한 안내 포스터가 자물쇠를 지키고 있어요. O/X로 판단해 보세요!',
+        type: 'ox', typeLabel: 'O / X 퀴즈',
+        question: '인포그래픽은 복잡한 정보나 자료를 그림, 도표, 짧은 글 등으로 알기 쉽게 시각적으로 정리해 보여 주는 매체 자료이다.',
+        answerOX: 'O', correctLabel: 'O (맞다)',
+        hint: '인포(정보) + 그래픽(그림/시각 자료)이 합쳐진 말이에요!',
+        explanation: '인포그래픽은 복잡한 정보를 그림·아이콘·그래프·핵심 문구로 한눈에 보기 쉽게 정리해 전달력을 높여 줍니다.'
+      },
+      {
+        id: 7, roomName: '발표 기획실', svg: 'present',
+        story: '상황에 딱 맞는 매체 자료를 골라야 다음 방으로 통하는 문이 열려요!',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: '교실에서 "우리 고장의 전통 사물놀이 소리"를 친구들에게 소개할 때, 가장 효과적인 매체 자료는?',
+        options: [
+          '① 악기 가격만 적힌 영수증',
+          '② 사물놀이 연주 소리나 동영상 자료',
+          '③ 아주 작은 글씨로 쓴 긴 설명문',
+          '④ 고장 지도만 그려진 흑백 종이'
+        ],
+        answerIndex: 1, correctLabel: '② 사물놀이 연주 소리나 동영상 자료',
+        hint: '악기 소리의 매력을 가장 잘 느끼려면 직접 들려주거나 연주 장면을 보여 주는 게 좋겠지요?',
+        explanation: '발표 목적과 내용에 알맞은 매체를 선택해야 합니다. 소리를 소개할 때는 음향이나 동영상 자료가 가장 효과적입니다.'
+      },
+      {
+        id: 8, roomName: '복합 양식 연구실', svg: 'multimodal',
+        story: '글, 그림, 소리, 영상이 하나로 합쳐지는 연구실이에요. 두 단어를 붙여 쓰거나 띄어 써 보세요!',
+        type: 'short', typeLabel: '단답형 암호 입력',
+        question: "글, 그림, 사진, 소리, 움직이는 영상 등 여러 가지 표현 방법이 함께 어우러져 전달 효과를 높이는 자료를 'OOOO 자료'라고 합니다. 빈칸에 들어갈 말은?",
+        answerKeywords: ['복합양식', '복합 양식'],
+        correctLabel: '복합 양식 (또는 복합양식)',
+        hint: '초성 힌트는 [ㅂ ㅎ ㅇ ㅅ]이에요! 두 가지 이상의 표현 양식이 합쳐졌다는 뜻이에요.',
+        explanation: '복합 양식 자료는 문자, 이미지, 소리, 영상 등 다양한 표현 양식을 함께 활용해 내용을 더욱 풍부하게 전달합니다.'
+      },
+      {
+        id: 9, roomName: '슬라이드 공방', svg: 'present',
+        story: '발표 화면을 멋지게 꾸미는 규칙을 맞혀야 자물쇠가 풀립니다!',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: '발표용 슬라이드(매체 자료)를 만들 때 지켜야 할 방법으로 가장 알맞은 것은?',
+        options: [
+          '① 발표 대본 전체를 작은 글씨로 빠짐없이 적는다',
+          '② 핵심 내용만 간결하게 정리하고 뒷자리에서도 보이게 큰 글씨로 쓴다',
+          '③ 발표 내용과 상관없는 움직이는 그림을 화면 가득 넣는다',
+          '④ 배경색과 글자색을 똑같이 맞춰서 글자가 안 보이게 한다'
+        ],
+        answerIndex: 1, correctLabel: '② 핵심 내용만 간결하게 정리하고 뒷자리에서도 보이게 큰 글씨로 쓴다',
+        hint: '교실 맨 뒷자리에 앉은 친구도 내용을 한눈에 편하게 읽을 수 있어야 해요!',
+        explanation: '발표 자료는 핵심 낱말과 짧은 문장으로 간결하게 정리하고, 글자 크기와 색상 대비를 뚜렷하게 해야 잘 보입니다.'
+      },
+      {
+        id: 10, roomName: '무대 리허설실', svg: 'present',
+        story: '발표 연습 중인 탐정에게 올바른 태도인지 O/X로 알려 주세요!',
+        type: 'ox', typeLabel: 'O / X 퀴즈',
+        question: '매체 자료를 활용해 발표할 때는 화면만 계속 쳐다보며 읽지 않고, 듣는 친구들과 눈을 맞추며 적절한 시점에 자료를 보여 주어야 한다.',
+        answerOX: 'O', correctLabel: 'O (맞다)',
+        hint: '발표할 때 화면만 보고 등을 돌리면 듣는 친구들과 소통하기 어렵겠지요?',
+        explanation: '발표할 때는 청중과 시선을 맞추고, 설명하는 내용에 딱 맞는 시점에 매체 자료를 제시해야 집중도가 높아집니다.'
+      },
+      {
+        id: 11, roomName: '팩트체크 감식실', svg: 'factcheck',
+        story: '뉴스 문장 중에서 객관적인 사실만을 골라내야 합니다!',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: "다음 뉴스 문장 중 글쓴이의 의견이 아니라 객관적인 '사실'에 해당하는 것은?",
+        options: [
+          '① 새로 생긴 우리 학교 도서관은 세상에서 제일 멋지다.',
+          '② 우리 학교 새 도서관은 지난 월요일에 문을 열었다.',
+          '③ 모든 학생이 매일 책을 5권씩 읽으면 좋겠다.',
+          '④ 독서가 세상에서 가장 재미있는 취미일 것이다.'
+        ],
+        answerIndex: 1, correctLabel: '② 우리 학교 새 도서관은 지난 월요일에 문을 열었다.',
+        hint: '실제로 일어난 일이라서 누구나 맞는지 확인할 수 있는 문장을 찾아보세요!',
+        explanation: '사실은 실제로 일어나거나 확인 가능한 내용이며, 의견은 개인의 생각이나 느낌, 주장을 담은 내용입니다.'
+      },
+      {
+        id: 12, roomName: '수상한 기사 보관소', svg: 'factcheck',
+        story: '괴도 X가 가짜 뉴스를 섞어 놓았어요! 올바르지 않은 읽기 태도를 찾으세요.',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: '매체 자료를 비판적으로 읽을 때의 태도로 적절하지 않은 것은?',
+        options: [
+          '① 자료의 출처가 믿을 만한 기관이나 전문가인지 확인한다',
+          '② 사실과 글쓴이의 의견을 구분하며 읽는다',
+          '③ 제목이 자극적이고 조회수가 높으면 무조건 사실로 믿는다',
+          '④ 다른 매체의 내용과 비교하며 공정한지 살펴본다'
+        ],
+        answerIndex: 2, correctLabel: '③ 제목이 자극적이고 조회수가 높으면 무조건 사실로 믿는다',
+        hint: '조회수가 높거나 자극적인 제목 중에도 거짓 정보나 낚시성 글이 많아요!',
+        explanation: '조회수나 자극적인 제목에 속지 않고 출처, 근거, 사실과 의견, 공정성을 꼼꼼히 따져 읽어야 합니다.'
+      },
+      {
+        id: 13, roomName: '저작권 금고', svg: 'copyright',
+        story: '황금 금고의 다이얼을 열려면 저작권 보호를 위한 두 글자 암호를 입력해야 해요!',
+        type: 'short', typeLabel: '단답형 암호 입력',
+        question: "다른 사람이 만든 사진, 글, 영상 등을 내 발표 자료에 사용할 때는 저작권을 지키기 위해 반드시 자료를 어디서 가져왔는지 'OO'를 밝혀야 합니다. 빈칸에 들어갈 두 글자는?",
+        answerKeywords: ['출처'],
+        correctLabel: '출처',
+        hint: '초성 힌트는 [ㅊ ㅊ]이에요! "사진 ㅊㅊ: 국립중앙박물관 누리집"처럼 적어요.',
+        explanation: '다른 사람의 저작물을 활용할 때는 지은이, 책 제목, 누리집 이름 등 출처를 정확히 밝혀야 합니다.'
+      },
+      {
+        id: 14, roomName: '관점 추적실', svg: 'perspective',
+        story: '두 개의 색안경이 놓여 있어요. 매체의 관점에 대한 설명이 맞는지 판단하세요!',
+        type: 'ox', typeLabel: 'O / X 퀴즈',
+        question: '같은 사건을 다룬 뉴스나 기사라도 만드는 사람이나 매체의 관점에 따라 강조하는 내용과 제목이 서로 다를 수 있다.',
+        answerOX: 'O', correctLabel: 'O (맞다)',
+        hint: '같은 경기라도 이긴 팀 입장과 진 팀 입장에서 강조하는 내용이 다를 수 있겠지요?',
+        explanation: '같은 사건이라도 매체나 글쓴이의 관점에 따라 선택하는 사진, 제목, 강조점이 달라질 수 있습니다.'
+      },
+      {
+        id: 15, roomName: '광고 분석실', svg: 'factcheck',
+        story: '반짝이는 광고판 속에 숨은 과장 표현을 찾아내는 방법이에요!',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: '광고 속 과장되거나 믿기 어려운 표현을 가려내는 방법으로 가장 알맞은 것은?',
+        options: [
+          '① 유명한 연예인이 나왔는지 얼굴만 살핀다',
+          '② 배경 음악이 신나는지 귀 기울여 듣는다',
+          '③ 과학적 근거 없이 "무조건 최고", "100% 효과"라고 하는지 따져 본다',
+          '④ 할인 가격만 빠르게 보고 바로 물건을 산다'
+        ],
+        answerIndex: 2, correctLabel: '③ 과학적 근거 없이 "무조건 최고", "100% 효과"라고 하는지 따져 본다',
+        hint: '근거도 없이 지나치게 부풀려 말하는 표현을 주의 깊게 살펴보아야 해요!',
+        explanation: '광고는 물건을 팔기 위해 장점을 강조하므로, 근거 없는 과장 표현이 있는지 비판적으로 살펴보아야 합니다.'
+      },
+      {
+        id: 16, roomName: '디지털 아카이브', svg: 'internet',
+        story: '수많은 인터넷 글 중에서 믿을 수 있는 자료를 고르는 비법은 무엇일까요?',
+        type: 'mcq', typeLabel: '객관식 4지선다',
+        question: '인터넷에서 찾은 정보가 믿을 만한지 판단할 때 확인해야 할 내용으로 가장 거리가 먼 것은?',
+        options: [
+          '① 글쓴이나 기관이 믿을 만한 곳인지 확인한다',
+          '② 최신 정보인지 작성 날짜를 살펴본다',
+          '③ 주장하는 내용에 타당한 근거가 있는지 확인한다',
+          '④ 글씨체가 예쁘고 이모티콘이 많이 들어 있는지 확인한다'
+        ],
+        answerIndex: 3, correctLabel: '④ 글씨체가 예쁘고 이모티콘이 많이 들어 있는지 확인한다',
+        hint: '꾸밈이 예쁘다고 해서 그 정보가 모두 정확한 사실은 아니겠지요?',
+        explanation: '인터넷 정보의 신뢰성은 작성자(기관), 작성 날짜, 근거의 타당성, 출처 등을 기준으로 판단해야 합니다.'
+      },
+      {
+        id: 17, roomName: '디지털 예절실', svg: 'copyright',
+        story: '친구의 사진을 함부로 올리지 않기 위해 지켜야 할 권리의 이름을 입력해 주세요!',
+        type: 'short', typeLabel: '단답형 암호 입력',
+        question: "다른 사람의 얼굴이나 모습을 허락 없이 함부로 촬영하거나 인터넷에 올리지 않도록 보호받는 권리를 세 글자로 'OOO'이라고 합니다. 무엇일까요?",
+        answerKeywords: ['초상권'],
+        correctLabel: '초상권',
+        hint: '초성 힌트는 [ㅊ ㅅ ㄱ]이에요! 친구의 얼굴이 나온 사진을 올리기 전에는 꼭 허락을 받아야 해요.',
+        explanation: '초상권은 자신의 얼굴이나 모습이 허락 없이 촬영되거나 공표되지 않을 권리입니다. 디지털 예절을 꼭 지켜야 해요.'
+      },
+      {
+        id: 18, roomName: '저작권 심사실', svg: 'copyright',
+        story: '저작권에 대한 오해를 바로잡아야 문이 열려요! O/X로 답해 보세요.',
+        type: 'ox', typeLabel: 'O / X 퀴즈',
+        question: '인터넷 검색으로 쉽게 저장할 수 있는 사진이나 그림은 모두 무료이므로, 만든 사람의 허락이나 출처 표기 없이 내 것처럼 마음대로 써도 된다.',
+        answerOX: 'X', correctLabel: 'X (틀리다)',
+        hint: '인터넷에 올라와 있다고 해서 만든 사람의 권리가 사라지는 것은 아니에요!',
+        explanation: '인터넷에 공개된 사진이나 그림에도 저작권이 있습니다. 이용 조건을 확인하고 출처를 정확히 밝혀야 합니다.'
+      },
+      {
+        id: 19, roomName: '진실의 서재', svg: 'factcheck',
+        story: '서술형 추리 미션! 매체 탐정으로서 날카로운 한 문장을 적어 주세요.',
+        type: 'essay', typeLabel: '서술형 추리 미션',
+        question: '인터넷에서 "이 음료수만 마시면 하루 만에 키가 10cm 커져요!"라는 글을 보았습니다. 이 글을 그대로 믿으면 안 되는 이유나 꼭 확인해야 할 점을 한 문장으로 적어 보세요.',
+        keywords: ['광고', '과장', '사실', '근거', '출처', '확인', '거짓', '허위', '과학', '의심', '증명', '진짜'],
+        modelAnswer: '과장된 허위 광고일 수 있으므로 과학적 근거와 믿을 만한 출처가 있는지 확인해야 합니다.',
+        correctLabel: '모범 답안: 과장된 허위 광고일 수 있으므로 과학적 근거와 믿을 만한 출처가 있는지 확인해야 합니다.',
+        guidePoint: '지도 포인트: 과장 광고의 가능성을 인식하고, 과학적 근거·출처 확인 등 비판적 읽기 태도가 드러나면 정답으로 인정합니다.',
+        hint: '하루 만에 키가 10cm 크는 게 과학적으로 가능할까요? "과장된 광고", "근거", "출처 확인" 같은 말을 넣어 써 보세요!',
+        explanation: '놀라운 효과를 내세우는 인터넷 글은 과장·허위 광고일 가능성이 높으므로 반드시 과학적 근거와 출처를 확인해야 합니다.'
+      },
+      {
+        id: 20, roomName: '최종 비밀 서고', svg: 'door',
+        story: '드디어 마지막 20번 방! 멋진 발표 계획을 세워 마지막 암호 조각을 얻으세요!',
+        type: 'essay', typeLabel: '서술형 추리 미션',
+        question: '우리 반에서 "플라스틱 줄이기 환경 보호"를 주제로 발표하려고 합니다. 어떤 매체 자료를 어떻게 활용하면 효과적일지 한 문장으로 적어 보세요.',
+        keywords: ['사진', '영상', '동영상', '그래프', '표', '그림', '포스터', '인포그래픽', '출처', '크게', '간결', '자료'],
+        modelAnswer: '바다 쓰레기 사진과 플라스틱 사용량 그래프를 함께 보여 주고, 사진의 출처를 밝혀 설득력 있게 발표하겠습니다.',
+        correctLabel: '모범 답안: 바다 쓰레기 사진과 플라스틱 사용량 그래프를 함께 보여 주고, 출처를 밝혀 발표하겠습니다.',
+        guidePoint: '지도 포인트: 발표 주제에 어울리는 매체 자료(사진, 영상, 그래프 등)를 구체적으로 선택하고 활용 방법이나 출처 표기를 언급하면 우수합니다.',
+        hint: '사진, 동영상, 그래프, 포스터 중에서 어울리는 자료를 고르고 어떻게 보여 줄지 한 문장으로 적어 보세요!',
+        explanation: '발표 주제에 맞는 사진·동영상·그래프 등 다양한 매체 자료를 적절히 조합하고 출처를 밝히면 훨씬 설득력 있는 발표가 됩니다.'
+      }
+    ];
+
+    /* =========================================================================
+     * 5. 게임 상태 관리
+     * ========================================================================= */
+    const state = {
+      nickname: '꼬마 탐정',
+      currentIndex: 0,
+      shuffledChars: [],     // 20개 방에 랜덤 배정된 글자 배열
+      collectedChars: [],    // 획득한 순서대로 쌓이는 글자 배열
+      solved: Array(20).fill(false),
+      hintCount: 0,
+      wrongCount: 0,
+      hintUsedInCurrent: false,
+      essayResponses: {},
+      startTime: null,
+      timerInterval: null,
+      elapsedSeconds: 0,
+      // 최종 문장 조합실 상태
+      assemblySlots: Array(20).fill(null),   // 각 슬롯에 들어간 tileIndex (0~19) 또는 null
+      assemblyLocked: Array(20).fill(false), // 맞아서 고정된 슬롯 여부
+      asmHint1Shown: false,
+      asmHint2Shown: false
+    };
+
+    /* =========================================================================
+     * 6. DOM 요소 참조
+     * ========================================================================= */
+    const elHud = document.getElementById('hud-section');
+    const elScreenIntro = document.getElementById('screen-intro');
+    const elScreenQuiz = document.getElementById('screen-quiz');
+    const elScreenAssembly = document.getElementById('screen-assembly');
+    const elScreenEnding = document.getElementById('screen-ending');
+
+    const elHudRoomBadge = document.getElementById('hud-room-badge');
+    const elHudDetectiveName = document.getElementById('hud-detective-name');
+    const elHudTimer = document.getElementById('hud-timer');
+    const elHudHintCount = document.getElementById('hud-hint-count');
+    const elHudWrongCount = document.getElementById('hud-wrong-count');
+    const elHudProgressBar = document.getElementById('hud-progress-bar');
+    const elHudCipherStatus = document.getElementById('hud-cipher-status');
+    const elCipherBoard = document.getElementById('cipher-board');
+
+    const elQuizRoomNumber = document.getElementById('quiz-room-number');
+    const elQuizRoomName = document.getElementById('quiz-room-name');
+    const elQuizTypeBadge = document.getElementById('quiz-type-badge');
+    const elQuizSvg = document.getElementById('quiz-svg-container');
+    const elQuizStory = document.getElementById('quiz-story-caption');
+    const elQuizQuestion = document.getElementById('quiz-question');
+    const elQuizAnswerArea = document.getElementById('quiz-answer-area');
+
+    const elBtnHint = document.getElementById('btn-hint');
+    const elHintBox = document.getElementById('hint-box');
+    const elHintText = document.getElementById('hint-text');
+    const elWrongBox = document.getElementById('wrong-box');
+    const elWrongText = document.getElementById('wrong-text');
+    const elCorrectBox = document.getElementById('correct-box');
+    const elEarnedCipher = document.getElementById('earned-cipher-char');
+    const elEssayCompareBox = document.getElementById('essay-compare-box');
+    const elEssayUserAnswer = document.getElementById('essay-user-answer');
+    const elEssayModelAnswer = document.getElementById('essay-model-answer');
+    const elEssayKeywordBadge = document.getElementById('essay-keyword-badge');
+    const elExplanationText = document.getElementById('explanation-text');
+    const elBtnNextRoom = document.getElementById('btn-next-room');
+    const elBtnNextLabel = document.getElementById('btn-next-label');
+
+    // 교사용 모달
+    const elTeacherModal = document.getElementById('teacher-modal');
+    const elTeacherModalCard = document.getElementById('teacher-modal-card');
+    const elTeacherModalTitle = document.getElementById('teacher-modal-title');
+    const elTeacherLockView = document.getElementById('teacher-lock-view');
+    const elTeacherContentView = document.getElementById('teacher-content-view');
+    const elTeacherCodeInput = document.getElementById('teacher-code-input');
+    const elTeacherCodeError = document.getElementById('teacher-code-error');
+    const elTeacherModalBody = document.getElementById('teacher-modal-body');
+
+    /* =========================================================================
+     * 7. 유틸리티: 타이머, 별 배경, 교사용 해설 목록 생성
+     * ========================================================================= */
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.startTime = Date.now();
+      state.elapsedSeconds = 0;
+      elHudTimer.textContent = '00:00';
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds = Math.floor((Date.now() - state.startTime) / 1000);
+        elHudTimer.textContent = formatTime(state.elapsedSeconds);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function createStars() {
+      const container = document.getElementById('stars-container');
+      for (let i = 0; i < 45; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1.5;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+        star.style.animationDelay = `${Math.random() * 3}s`;
+        container.appendChild(star);
+      }
+    }
+
+    function populateTeacherModal() {
+      elTeacherModalBody.innerHTML = QUIZ_DATA.map((q) => `
+        <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <span class="font-jua text-indigo-900 text-base">${q.id}번 방 [${q.roomName}]</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-xs">${q.typeLabel}</span>
+          </div>
+          <p class="text-slate-800 font-bold text-sm mb-1.5">Q. ${q.question}</p>
+          <p class="text-emerald-700 font-bold text-sm mb-1">✅ 정답: ${q.correctLabel}</p>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">📒 해설: ${q.explanation}</p>
+          ${q.guidePoint ? `<p class="mt-1.5 text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 p-2 rounded-lg">📌 ${q.guidePoint}</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    /* =========================================================================
+     * 8. HUD 및 수집한 암호 조각(20칸) 렌더링
+     * ========================================================================= */
+    function renderHUD(inAssembly = false) {
+      const collectedCount = state.collectedChars.length;
+      elHudRoomBadge.textContent = inAssembly ? '🗝️ 최종 암호 해독실' : `${state.currentIndex + 1} / 20번 방`;
+      elHudDetectiveName.textContent = `🕵️‍♂️ ${state.nickname}`;
+      elHudHintCount.textContent = state.hintCount;
+      elHudWrongCount.textContent = state.wrongCount;
+      elHudProgressBar.style.width = `${(collectedCount / 20) * 100}%`;
+      elHudCipherStatus.textContent = `${collectedCount} / 20 수집`;
+
+      elCipherBoard.innerHTML = Array.from({ length: 20 }, (_, idx) => {
+        const ch = state.collectedChars[idx];
+        if (ch) {
+          return `<div class="cipher-earned h-8 sm:h-9 rounded-lg border-2 font-jua text-base sm:text-lg flex items-center justify-center shadow">${ch}</div>`;
+        }
+        return `<div class="h-8 sm:h-9 rounded-lg border border-indigo-700/60 bg-slate-800/80 text-slate-500 text-xs flex items-center justify-center">🔒</div>`;
+      }).join('');
+    }
+
+    /* =========================================================================
+     * 9. 방 퀴즈 렌더링 & 정답/오답 처리
+     * ========================================================================= */
+    function renderRoom(index) {
+      state.currentIndex = index;
+      state.hintUsedInCurrent = false;
+      const q = QUIZ_DATA[index];
+
+      renderHUD(false);
+
+      elQuizRoomNumber.textContent = `${q.id}번 방`;
+      elQuizRoomName.textContent = q.roomName;
+      elQuizTypeBadge.textContent = q.typeLabel;
+      elQuizSvg.innerHTML = getRoomSVG(q.svg);
+      elQuizStory.textContent = q.story;
+      elQuizQuestion.textContent = q.question;
+
+      elHintBox.classList.add('hidden');
+      elHintText.textContent = q.hint;
+      elWrongBox.classList.add('hidden');
+      elCorrectBox.classList.add('hidden');
+      elEssayCompareBox.classList.add('hidden');
+      elBtnHint.disabled = false;
+      elBtnHint.classList.remove('opacity-50');
+      elQuizAnswerArea.innerHTML = '';
+
+      if (q.type === 'mcq') {
+        q.options.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-option w-full text-left px-4 py-3.5 rounded-2xl font-bold text-slate-800 text-sm sm:text-base cursor-pointer';
+          btn.textContent = opt;
+          btn.addEventListener('click', () => handleMCQ(optIdx, btn));
+          elQuizAnswerArea.appendChild(btn);
+        });
+      } else if (q.type === 'ox') {
+        const wrap = document.createElement('div');
+        wrap.className = 'grid grid-cols-2 gap-4';
+        ['O', 'X'].forEach((choice) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn-option py-5 rounded-2xl flex flex-col items-center justify-center gap-1 cursor-pointer ${choice === 'O' ? 'hover:border-emerald-500' : 'hover:border-rose-500'}`;
+          btn.innerHTML = `
+            <span class="font-jua text-5xl sm:text-6xl ${choice === 'O' ? 'text-emerald-600' : 'text-rose-500'}">${choice}</span>
+            <span class="font-bold text-sm sm:text-base text-slate-700">${choice === 'O' ? '맞다 (O)' : '틀리다 (X)'}</span>
+          `;
+          btn.addEventListener('click', () => handleOX(choice, btn));
+          wrap.appendChild(btn);
+        });
+        elQuizAnswerArea.appendChild(wrap);
+      } else if (q.type === 'short') {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col sm:flex-row gap-2.5';
+        wrap.innerHTML = `
+          <input id="short-input" type="text" placeholder="정답 낱말을 입력하세요" maxlength="12"
+            class="flex-1 px-4 py-3.5 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none text-lg font-bold text-indigo-950 bg-white" />
+          <button id="btn-short-submit" type="button"
+            class="btn-gold font-jua text-lg px-6 py-3.5 rounded-2xl cursor-pointer whitespace-nowrap">
+            🔐 암호 입력
+          </button>
+        `;
+        elQuizAnswerArea.appendChild(wrap);
+        const input = wrap.querySelector('#short-input');
+        const submitBtn = wrap.querySelector('#btn-short-submit');
+        submitBtn.addEventListener('click', () => handleShort(input.value));
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleShort(input.value); });
+      } else if (q.type === 'essay') {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col gap-2.5';
+        wrap.innerHTML = `
+          <textarea id="essay-input" rows="3" placeholder="탐정의 생각을 한 문장으로 자유롭게 적어 보세요!"
+            class="w-full px-4 py-3 rounded-2xl border-2 border-amber-300 focus:border-amber-500 focus:outline-none text-sm sm:text-base text-slate-800 bg-white resize-none"></textarea>
+          <div class="flex justify-end">
+            <button id="btn-essay-submit" type="button"
+              class="btn-gold font-jua text-lg px-6 py-3 rounded-2xl cursor-pointer">
+              📝 탐정 노트에 정리 완료 (통과)
+            </button>
+          </div>
+        `;
+        elQuizAnswerArea.appendChild(wrap);
+        const textarea = wrap.querySelector('#essay-input');
+        wrap.querySelector('#btn-essay-submit').addEventListener('click', () => handleEssay(textarea.value));
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function triggerWrong(msg) {
+      SoundFX.wrong();
+      state.wrongCount += 1;
+      renderHUD(false);
+      elWrongText.textContent = msg;
+      elWrongBox.classList.remove('hidden');
+      elScreenQuiz.classList.remove('animate-shake');
+      void elScreenQuiz.offsetWidth;
+      elScreenQuiz.classList.add('animate-shake');
+    }
+
+    function triggerCorrect(essayInfo = null) {
+      SoundFX.correct();
+      const q = QUIZ_DATA[state.currentIndex];
+      const earnedChar = state.shuffledChars[state.currentIndex];
+
+      if (!state.solved[state.currentIndex]) {
+        state.solved[state.currentIndex] = true;
+        state.collectedChars.push(earnedChar);
+      }
+      renderHUD(false);
+
+      elQuizAnswerArea.querySelectorAll('button, input, textarea').forEach((el) => {
+        el.disabled = true;
+        el.classList.add('opacity-70', 'cursor-not-allowed');
+      });
+      elBtnHint.disabled = true;
+      elBtnHint.classList.add('opacity-50');
+      elWrongBox.classList.add('hidden');
+
+      elEarnedCipher.textContent = earnedChar;
+      elExplanationText.textContent = q.explanation;
+
+      if (essayInfo) {
+        state.essayResponses[q.id] = essayInfo.userText;
+        elEssayUserAnswer.textContent = essayInfo.userText;
+        elEssayModelAnswer.textContent = q.modelAnswer;
+        elEssayKeywordBadge.textContent = essayInfo.matchedKeywords.length > 0
+          ? `✨ 훌륭해요! 핵심 열쇠 낱말 [${essayInfo.matchedKeywords.join(', ')}]이(가) 잘 들어갔어요!`
+          : '👍 생각을 잘 적어 주었어요! 아래 모범 답안과 비교하며 핵심 낱말을 함께 기억해 두세요.';
+        elEssayCompareBox.classList.remove('hidden');
+      }
+
+      elBtnNextLabel.textContent = state.currentIndex === QUIZ_DATA.length - 1
+        ? '🗝️ 최종 암호 해독실로 이동!'
+        : '다음 방으로 이동';
+      elCorrectBox.classList.remove('hidden');
+      elCorrectBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function handleMCQ(idx, btn) {
+      if (state.solved[state.currentIndex]) return;
+      if (idx === QUIZ_DATA[state.currentIndex].answerIndex) {
+        btn.classList.add('!bg-emerald-100', '!border-emerald-500', '!text-emerald-900');
+        triggerCorrect();
+      } else {
+        btn.classList.add('!bg-rose-50', '!border-rose-400');
+        triggerWrong('아쉬워요! 돋보기 힌트를 확인하고 다시 도전해 보세요!');
+      }
+    }
+
+    function handleOX(choice, btn) {
+      if (state.solved[state.currentIndex]) return;
+      if (choice === QUIZ_DATA[state.currentIndex].answerOX) {
+        btn.classList.add('!bg-emerald-100', '!border-emerald-500');
+        triggerCorrect();
+      } else {
+        btn.classList.add('!bg-rose-50', '!border-rose-400');
+        triggerWrong('앗, 자물쇠가 꿈쩍도 않네요! 문장을 한 번 더 천천히 읽어 볼까요?');
+      }
+    }
+
+    function handleShort(raw) {
+      if (state.solved[state.currentIndex]) return;
+      const cleaned = raw.replace(/\s+/g, '').trim();
+      if (!cleaned) {
+        triggerWrong('빈칸에 정답 낱말을 먼저 입력해 주세요!');
+        return;
+      }
+      const q = QUIZ_DATA[state.currentIndex];
+      const matched = q.answerKeywords.some((kw) => cleaned.includes(kw.replace(/\s+/g, '')));
+      if (matched) {
+        triggerCorrect();
+      } else {
+        triggerWrong('아직 암호가 맞지 않아요! 돋보기 힌트의 초성을 보고 다시 입력해 보세요.');
+      }
+    }
+
+    function handleEssay(raw) {
+      if (state.solved[state.currentIndex]) return;
+      const cleaned = raw.trim();
+      if (cleaned.length < 5) {
+        triggerWrong('탐정의 생각을 5글자 이상 한 문장으로 적어 주세요!');
+        return;
+      }
+      const q = QUIZ_DATA[state.currentIndex];
+      const matchedKeywords = q.keywords.filter((kw) => cleaned.includes(kw));
+      triggerCorrect({ userText: cleaned, matchedKeywords });
+    }
+
+    /* =========================================================================
+     * 10. 최종 암호 해독실: 20글자 비밀 문장 조합하기
+     * ========================================================================= */
+    function enterAssemblyRoom(isTeacherPreview = false) {
+      if (isTeacherPreview && state.collectedChars.length < 20) {
+        state.collectedChars = shuffleArray(TARGET_CHARS);
+        state.shuffledChars = [...state.collectedChars];
+      }
+
+      elScreenIntro.classList.add('hidden');
+      elScreenQuiz.classList.add('hidden');
+      elScreenEnding.classList.add('hidden');
+      elHud.classList.remove('hidden');
+      elScreenAssembly.classList.remove('hidden');
+
+      state.assemblySlots = Array(20).fill(null);
+      state.assemblyLocked = Array(20).fill(false);
+      state.asmHint1Shown = false;
+      state.asmHint2Shown = false;
+      document.getElementById('asm-hint1-box').classList.add('hidden');
+      document.getElementById('assembly-feedback').classList.add('hidden');
+
+      renderHUD(true);
+      renderAssemblyBoard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAssemblyBoard(wrongIndices = []) {
+      const slotsContainer = document.getElementById('assembly-slots-container');
+      const poolContainer = document.getElementById('assembly-tiles-pool');
+
+      // 8개 어절 그룹으로 슬롯 렌더링
+      let globalIdx = 0;
+      slotsContainer.innerHTML = TARGET_WORDS.map((word, wordIdx) => {
+        const chars = word.split('');
+        const choseongs = TARGET_CHOSEONG[wordIdx].split('');
+        const wordSlotsHTML = chars.map((_, cIdx) => {
+          const slotIdx = globalIdx++;
+          const tileIdx = state.assemblySlots[slotIdx];
+          const isLocked = state.assemblyLocked[slotIdx];
+          const isWrong = wrongIndices.includes(slotIdx);
+          const charText = tileIdx !== null ? state.collectedChars[tileIdx] : '';
+
+          let slotStyle = 'bg-amber-50 border-dashed border-amber-400 text-slate-400';
+          if (isLocked) {
+            slotStyle = 'bg-emerald-100 border-solid border-emerald-500 text-emerald-900 shadow-sm cursor-default';
+          } else if (isWrong) {
+            slotStyle = 'bg-rose-100 border-solid border-rose-500 text-rose-800 animate-shake cursor-pointer';
+          } else if (tileIdx !== null) {
+            slotStyle = 'bg-amber-300 border-solid border-amber-600 text-amber-950 shadow cursor-pointer hover:bg-amber-200';
+          }
+
+          return `
+            <div class="flex flex-col items-center gap-1">
+              <button type="button" data-slot="${slotIdx}"
+                class="sentence-slot rounded-xl border-2 font-jua text-xl sm:text-2xl flex items-center justify-center ${slotStyle}">
+                ${charText}
+              </button>
+              <span class="text-xs font-bold text-indigo-700 h-4 ${state.asmHint2Shown ? '' : 'opacity-0'}">
+                ${choseongs[cIdx]}
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        return `<div class="flex items-start gap-1 sm:gap-1.5">${wordSlotsHTML}</div>`;
+      }).join('');
+
+      // 슬롯 클릭 시(고정되지 않았고 글자가 들어있으면) 아래로 돌려보내기
+      slotsContainer.querySelectorAll('button[data-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sIdx = Number(btn.dataset.slot);
+          if (state.assemblyLocked[sIdx] || state.assemblySlots[sIdx] === null) return;
+          SoundFX.tile();
+          state.assemblySlots[sIdx] = null;
+          renderAssemblyBoard();
+        });
+      });
+
+      // 아래 20개 랜덤 글자 타일 풀 렌더링
+      const usedTileSet = new Set(state.assemblySlots.filter((v) => v !== null));
+      poolContainer.innerHTML = state.collectedChars.map((ch, tIdx) => {
+        const used = usedTileSet.has(tIdx);
+        return `
+          <button type="button" data-tile="${tIdx}" ${used ? 'disabled' : ''}
+            class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl font-jua text-xl sm:text-2xl border-2 transition ${
+              used
+                ? 'bg-slate-800/60 border-slate-700 text-slate-600 cursor-not-allowed opacity-40'
+                : 'bg-gradient-to-b from-amber-200 to-amber-400 border-amber-100 text-amber-950 shadow hover:-translate-y-1 cursor-pointer'
+            }">
+            ${ch}
+          </button>
+        `;
+      }).join('');
+
+      // 타일 클릭 시 첫 번째 빈 슬롯에 배치
+      poolContainer.querySelectorAll('button[data-tile]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tIdx = Number(btn.dataset.tile);
+          const emptyIdx = state.assemblySlots.findIndex((v) => v === null);
+          if (emptyIdx === -1) return;
+          SoundFX.tile();
+          state.assemblySlots[emptyIdx] = tIdx;
+          renderAssemblyBoard();
+        });
+      });
+    }
+
+    // 최종 문장 확인하기
+    function checkAssemblySentence() {
+      const feedback = document.getElementById('assembly-feedback');
+      const hasEmpty = state.assemblySlots.some((v) => v === null);
+
+      let correctCount = 0;
+      const wrongIndices = [];
+
+      state.assemblySlots.forEach((tileIdx, slotIdx) => {
+        if (tileIdx === null) {
+          wrongIndices.push(slotIdx);
+          return;
+        }
+        const placedChar = state.collectedChars[tileIdx];
+        if (placedChar === TARGET_CHARS[slotIdx]) {
+          state.assemblyLocked[slotIdx] = true;
+          correctCount++;
+        } else {
+          wrongIndices.push(slotIdx);
+        }
+      });
+
+      if (correctCount === 20) {
+        SoundFX.fanfare();
+        stopTimer();
+        renderAssemblyBoard();
+        setTimeout(() => showEndingScreen(), 550);
+        return;
+      }
+
+      SoundFX.wrong();
+      state.wrongCount += 1;
+      renderHUD(true);
+      renderAssemblyBoard(wrongIndices);
+
+      feedback.className = 'rounded-xl p-3.5 text-center font-bold text-sm sm:text-base bg-rose-50 border-2 border-rose-300 text-rose-800';
+      feedback.textContent = hasEmpty
+        ? `아직 빈 칸이 있어요! 맞은 ${correctCount}글자는 초록색으로 고정되었습니다. 나머지를 채워 보세요!`
+        : `아쉬워요! 맞은 ${correctCount}글자는 초록색으로 고정되었어요. 빨간색 칸의 글자를 눌러 자리를 바꿔 보세요!`;
+      feedback.classList.remove('hidden');
+    }
+
+    // 힌트 3: 한 글자 자동 배치
+    function autoPlaceOneChar() {
+      // 아직 고정되지 않았거나 틀린 슬롯 찾기
+      const targetSlotIdx = state.assemblySlots.findIndex((tileIdx, sIdx) => {
+        if (state.assemblyLocked[sIdx]) return false;
+        if (tileIdx === null) return true;
+        return state.collectedChars[tileIdx] !== TARGET_CHARS[sIdx];
+      });
+
+      if (targetSlotIdx === -1) return;
+
+      const neededChar = TARGET_CHARS[targetSlotIdx];
+      const neededTileIdx = state.collectedChars.findIndex((ch) => ch === neededChar);
+      if (neededTileIdx === -1) return;
+
+      // 그 타일이 다른 슬롯에 잘못 들어가 있었다면 거기서 빼기
+      const prevSlot = state.assemblySlots.indexOf(neededTileIdx);
+      if (prevSlot !== -1) state.assemblySlots[prevSlot] = null;
+
+      state.assemblySlots[targetSlotIdx] = neededTileIdx;
+      state.assemblyLocked[targetSlotIdx] = true;
+      state.hintCount += 1;
+
+      SoundFX.correct();
+      renderHUD(true);
+      renderAssemblyBoard();
+    }
+
+    /* =========================================================================
+     * 11. 최종 탈출 성공 화면 & 폭죽
+     * ========================================================================= */
+    function showEndingScreen() {
+      elScreenAssembly.classList.add('hidden');
+      elHud.classList.add('hidden');
+      elScreenEnding.classList.remove('hidden');
+
+      let rank = '🥉 성실한 매체 탐정';
+      if (state.wrongCount <= 2 && state.hintCount <= 3) {
+        rank = '🏆 전설의 매체 명탐정';
+      } else if (state.wrongCount <= 6 && state.hintCount <= 7) {
+        rank = '🥈 에이스 매체 탐정';
+      }
+
+      document.getElementById('cert-name').textContent = state.nickname;
+      document.getElementById('cert-rank').textContent = rank;
+      document.getElementById('cert-time').textContent = formatTime(state.elapsedSeconds);
+      document.getElementById('cert-hints').textContent = `${state.hintCount}회`;
+      document.getElementById('cert-wrongs').textContent = `${state.wrongCount}회`;
+
+      const accordion = document.getElementById('review-accordion');
+      accordion.innerHTML = QUIZ_DATA.map((q) => `
+        <details class="bg-white rounded-2xl border-2 border-amber-200 p-3.5 shadow-sm group">
+          <summary class="font-bold text-indigo-950 text-sm sm:text-base cursor-pointer flex items-center justify-between list-none">
+            <span><strong class="text-amber-600 mr-1">[${q.id}번 방: ${q.roomName}]</strong> ${q.question}</span>
+            <span class="text-amber-500 ml-2 shrink-0 group-open:rotate-180 transition-transform">▼</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-amber-100 text-sm text-slate-700 space-y-1.5">
+            <p class="font-bold text-emerald-700">✅ 정답: ${q.correctLabel}</p>
+            ${q.type === 'essay' && state.essayResponses[q.id] ? `<p class="text-indigo-800 bg-indigo-50 p-2 rounded-lg"><strong>📝 내 답안:</strong> ${state.essayResponses[q.id]}</p>` : ''}
+            <p class="text-slate-600 leading-relaxed">📒 해설: ${q.explanation}</p>
+          </div>
+        </details>
+      `).join('');
+
+      launchConfetti();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#fde047', '#f59e0b', '#34d399', '#60a5fa', '#f472b6', '#a78bfa'];
+      const particles = Array.from({ length: 140 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6,
+        w: Math.random() * 10 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: Math.random() * 3.5 + 2.2,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 220) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    /* =========================================================================
+     * 12. 교사용 해설 잠금 모달 로직 (코드: 선생님)
+     * ========================================================================= */
+    function openTeacherModal() {
+      SoundFX.click();
+      // 열 때마다 항상 잠금 상태로 초기화
+      elTeacherLockView.classList.remove('hidden');
+      elTeacherContentView.classList.add('hidden');
+      elTeacherModalTitle.textContent = '🔒 교사용 해설 (비밀번호 확인)';
+      elTeacherCodeInput.value = '';
+      elTeacherCodeError.classList.add('hidden');
+      elTeacherModal.classList.remove('hidden');
+      setTimeout(() => elTeacherCodeInput.focus(), 50);
+    }
+
+    function closeTeacherModal() {
+      SoundFX.click();
+      elTeacherModal.classList.add('hidden');
+      // 닫을 때도 자동 잠금 초기화
+      elTeacherLockView.classList.remove('hidden');
+      elTeacherContentView.classList.add('hidden');
+      elTeacherCodeInput.value = '';
+      elTeacherCodeError.classList.add('hidden');
+    }
+
+    function attemptTeacherUnlock() {
+      const code = elTeacherCodeInput.value.trim();
+      if (code === '선생님') {
+        SoundFX.correct();
+        elTeacherLockView.classList.add('hidden');
+        elTeacherContentView.classList.remove('hidden');
+        elTeacherModalTitle.textContent = '📖 교사용 정답 · 해설 모아보기 (20문항)';
+      } else {
+        SoundFX.wrong();
+        elTeacherCodeError.textContent = '코드가 올바르지 않아요! 탐정은 스스로 추리해 볼까요?';
+        elTeacherCodeError.classList.remove('hidden');
+        elTeacherModalCard.classList.remove('animate-shake');
+        void elTeacherModalCard.offsetWidth;
+        elTeacherModalCard.classList.add('animate-shake');
+      }
+    }
+
+    /* =========================================================================
+     * 13. 이벤트 리스너 연결
+     * ========================================================================= */
+    document.getElementById('btn-start-game').addEventListener('click', () => {
+      SoundFX.click();
+      const val = document.getElementById('input-nickname').value.trim();
+      state.nickname = val || '꼬마 탐정';
+      state.currentIndex = 0;
+      state.shuffledChars = shuffleArray(TARGET_CHARS);
+      state.collectedChars = [];
+      state.solved = Array(20).fill(false);
+      state.hintCount = 0;
+      state.wrongCount = 0;
+      state.essayResponses = {};
+
+      startTimer();
+      elScreenIntro.classList.add('hidden');
+      elHud.classList.remove('hidden');
+      elScreenQuiz.classList.remove('hidden');
+      renderRoom(0);
+    });
+
+    elBtnHint.addEventListener('click', () => {
+      SoundFX.click();
+      if (!state.hintUsedInCurrent) {
+        state.hintUsedInCurrent = true;
+        state.hintCount += 1;
+        renderHUD(false);
+      }
+      elHintBox.classList.remove('hidden');
+    });
+
+    elBtnNextRoom.addEventListener('click', () => {
+      SoundFX.click();
+      if (state.currentIndex < QUIZ_DATA.length - 1) {
+        renderRoom(state.currentIndex + 1);
+      } else {
+        enterAssemblyRoom(false);
+      }
+    });
+
+    // 최종 문장 조합실 버튼들
+    document.getElementById('btn-asm-hint1').addEventListener('click', () => {
+      SoundFX.click();
+      if (!state.asmHint1Shown) {
+        state.asmHint1Shown = true;
+        state.hintCount += 1;
+        renderHUD(true);
+      }
+      document.getElementById('asm-hint1-box').classList.toggle('hidden');
+    });
+
+    document.getElementById('btn-asm-hint2').addEventListener('click', () => {
+      SoundFX.click();
+      if (!state.asmHint2Shown) {
+        state.asmHint2Shown = true;
+        state.hintCount += 1;
+        renderHUD(true);
+      }
+      renderAssemblyBoard();
+    });
+
+    document.getElementById('btn-asm-hint3').addEventListener('click', autoPlaceOneChar);
+
+    document.getElementById('btn-asm-backspace').addEventListener('click', () => {
+      for (let i = 19; i >= 0; i--) {
+        if (state.assemblySlots[i] !== null && !state.assemblyLocked[i]) {
+          SoundFX.tile();
+          state.assemblySlots[i] = null;
+          renderAssemblyBoard();
+          break;
+        }
+      }
+    });
+
+    document.getElementById('btn-asm-reset').addEventListener('click', () => {
+      SoundFX.click();
+      for (let i = 0; i < 20; i++) {
+        if (!state.assemblyLocked[i]) state.assemblySlots[i] = null;
+      }
+      document.getElementById('assembly-feedback').classList.add('hidden');
+      renderAssemblyBoard();
+    });
+
+    document.getElementById('btn-asm-check').addEventListener('click', checkAssemblySentence);
+
+    // 다시 도전하기
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      SoundFX.click();
+      stopTimer();
+      elScreenEnding.classList.add('hidden');
+      elScreenIntro.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 사운드 토글
+    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+      SoundFX.enabled = !SoundFX.enabled;
+      document.getElementById('sound-icon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = SoundFX.enabled ? '소리 ON' : '소리 OFF';
+      if (SoundFX.enabled) SoundFX.click();
+    });
+
+    // 교사용 모달 이벤트
+    document.getElementById('btn-teacher-modal').addEventListener('click', openTeacherModal);
+    document.getElementById('btn-close-modal').addEventListener('click', closeTeacherModal);
+    document.getElementById('btn-close-modal-bottom').addEventListener('click', closeTeacherModal);
+    elTeacherModal.addEventListener('click', (e) => { if (e.target === elTeacherModal) closeTeacherModal(); });
+    document.getElementById('btn-teacher-unlock').addEventListener('click', attemptTeacherUnlock);
+    elTeacherCodeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') attemptTeacherUnlock(); });
+    document.getElementById('btn-teacher-preview-assembly').addEventListener('click', () => {
+      closeTeacherModal();
+      enterAssemblyRoom(true);
+    });
+
+    // 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      createStars();
+      populateTeacherModal();
+    });
+  </script>
+</body>
+</html>
+```
